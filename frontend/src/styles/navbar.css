@@ -1,0 +1,23 @@
+    .navbar-inverse .navbar-brand { color: #fff; font-weight: 600; letter-spacing: .3px; }
+    .navbar-brand .brand-accent { color: #FF8C00; }
+    .navbar-inverse .navbar-nav > li > a { padding-left: 18px; padding-right: 18px; }
+    .navbar-inverse .navbar-nav > .active > a,
+    .navbar-inverse .navbar-nav > .active > a:hover { border-bottom: 3px solid #FF8C00; }
+    .navbar-inverse .navbar-toggle { border-color: #888; }
+    .navbar-inverse .navbar-toggle .icon-bar { background-color: #fff; }
+    .nav-search-box { position: relative; display: inline-block; }
+    .nav-search-box .form-control {
+        width: 220px; padding-right: 34px; border-radius: 16px;
+        background-color: #3a3a3a; border: 1px solid #555; color: #fff; box-shadow: none;
+    }
+    .nav-search-box .form-control::placeholder { color: #aaa; }
+    .nav-search-box .form-control:focus { border-color: #FF8C00; background-color: #444; }
+    .nav-search-btn {
+        position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+        background: none; border: 0; color: #ccc; padding: 4px 6px; cursor: pointer;
+    }
+    .nav-search-btn:hover { color: #FF8C00; }
+    @media (max-width: 767px) {
+        .nav-search-box { display: block; }
+        .nav-search-box .form-control { width: 100%; }
+    }

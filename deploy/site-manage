@@ -1,0 +1,6 @@
+#!/bin/bash
+# Runs a Django management command with the production settings:  sudo site-manage createsuperuser
+set -euo pipefail
+set -a; . /etc/alexandrutone.env; set +a
+cd /srv/alexandrutone/backend
+exec runuser -u app -- /srv/alexandrutone/venv/bin/python manage.py "$@"

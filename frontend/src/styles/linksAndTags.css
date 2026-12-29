@@ -1,0 +1,43 @@
+/* Side column: social links and tag filters (in normal flow, sticky on desktop) */
+.side-panel { margin-bottom: 16px; }
+.side-panel .side-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    color: #888; margin: 0 0 8px;
+}
+@media (min-width: 992px) {
+    .side-sticky { position: sticky; top: 70px; }
+}
+
+/* Social links */
+.sticky-top-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sticky-top-links .topOrSide { display: inline-block; }
+.sticky-top-links .topOrSide a img {
+    width: 36px; height: 36px; border-radius: 50%;
+    opacity: .85; transition: opacity .15s, transform .15s;
+}
+.sticky-top-links .topOrSide a:hover img { opacity: 1; transform: translateY(-2px); }
+.sticky-top-links #copyright { flex-basis: 100%; font-size: 12px; margin-top: 4px; }
+.sticky-top-links #copyright a { color: #777; text-decoration: none; }
+.sticky-top-links #copyright a:hover { color: #FF8C00; }
+
+/* Tag filters as pill toggles (checkboxes keep their ids/classes for the JS) */
+.sticky-top-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.sticky-top-tags .topOrSide { display: inline-block; position: relative; }
+.sticky-top-tags input.tags {
+    position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer;
+}
+.sticky-top-tags label {
+    display: inline-block; margin: 0; padding: 3px 13px; border-radius: 14px;
+    border: 2px solid var(--accent); background: transparent; color: var(--accent);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.sticky-top-tags .topOrSide:hover label {
+    color: #fff; border-color: transparent;
+    background-image: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.sticky-top-tags input.tags:checked + label {
+    background-color: var(--accent); background-image: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-color: transparent; color: #fff;
+}
+.sticky-top-tags input.tags:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }

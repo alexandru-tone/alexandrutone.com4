@@ -1,0 +1,21 @@
+[Unit]
+Description=alexandrutone.com (Django)
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+User=app
+Group=app
+EnvironmentFile=/etc/alexandrutone.env
+WorkingDirectory=/srv/alexandrutone/backend
+# One process with threads: little memory, and a slow request doesn't block the others.
+ExecStart=/srv/alexandrutone/venv/bin/gunicorn config.wsgi --bind 127.0.0.1:8000 --workers 1 --threads 4 --no-control-socket
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

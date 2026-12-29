@@ -1,0 +1,12 @@
+.env
+node_modules/
+dist/
+__pycache__/
+staticfiles/
+# Database dumps and seed data stay out of Git
+*.sql
+data/
+# SSH keys
+*.pem
+backups/
+.idea/
